@@ -57,7 +57,6 @@ async def handle_http(scope, receive, send):
             elif scope["path"] == "/goodbye" and scope["method"] == "GET":
                 await goodbye_endpoint(scope, receive, send)
             else:
-                # 404 Not Found
                 await send({
                     "type": "http.response.start",
                     "status": 404,
